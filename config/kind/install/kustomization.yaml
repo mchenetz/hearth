@@ -1,0 +1,13 @@
+resources:
+- ../../default
+
+images:
+- name: ghcr.io/mchenetz/hearth-controller
+  newName: hearth-controller
+  newTag: kind
+- name: ghcr.io/mchenetz/hearth-tool-gateway
+  newName: hearth-tool-gateway
+  newTag: kind
+- name: ghcr.io/mchenetz/hearth-flow-gateway
+  newName: hearth-flow-gateway
+  newTag: kind

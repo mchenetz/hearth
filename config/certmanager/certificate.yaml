@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hearth-serving-cert
+  namespace: hearth-system
+spec:
+  dnsNames:
+  - hearth-webhook-service.hearth-system.svc
+  - hearth-webhook-service.hearth-system.svc.cluster.local
+  issuerRef:
+    kind: Issuer
+    name: hearth-selfsigned-issuer
+  secretName: hearth-webhook-server-cert

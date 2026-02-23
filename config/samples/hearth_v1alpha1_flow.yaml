@@ -1,0 +1,18 @@
+apiVersion: hearth.io/v1alpha1
+kind: Flow
+metadata:
+  name: sample-flow
+  namespace: default
+spec:
+  backend: local
+  trigger:
+    type: webhook
+  policyRef: default-policy
+  steps:
+  - name: deploy-ready
+    type: Execution
+    ref: hello-service
+  - name: ping-tool
+    type: Tool
+    ref: example-tool
+    dependsOn: [deploy-ready]

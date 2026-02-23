@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+  <title id="title">Hearth Platform Infographic</title>
+  <desc id="desc">Infographic showing Hearth intent CRDs, control plane, runtime selection, and outcomes on Kubernetes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fafc"/>
+      <stop offset="100%" stop-color="#e6f0ff"/>
+    </linearGradient>
+    <linearGradient id="intent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef7ff"/>
+      <stop offset="100%" stop-color="#d6eaff"/>
+    </linearGradient>
+    <linearGradient id="control" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7e8"/>
+      <stop offset="100%" stop-color="#ffe7be"/>
+    </linearGradient>
+    <linearGradient id="runtime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eefcf2"/>
+      <stop offset="100%" stop-color="#d4f4df"/>
+    </linearGradient>
+    <linearGradient id="outcome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f1"/>
+      <stop offset="100%" stop-color="#ffd9d9"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#355070"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #1f2937; }
+      .h1 { font-size: 38px; font-weight: 800; }
+      .h2 { font-size: 24px; font-weight: 700; }
+      .h3 { font-size: 19px; font-weight: 700; }
+      .p { font-size: 16px; font-weight: 500; }
+      .small { font-size: 14px; font-weight: 500; fill: #374151; }
+      .card { stroke: #93a5bd; stroke-width: 2; rx: 18; }
+      .pill { stroke: #8aa0ba; stroke-width: 1.6; rx: 12; }
+      .line { stroke: #355070; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="980" fill="url(#bg)"/>
+
+  <text x="700" y="68" text-anchor="middle" class="h1">Hearth: Intent-First Orchestration on Kubernetes</text>
+  <text x="700" y="102" text-anchor="middle" class="p">Declare outcomes once. Hearth handles policy, runtime choice, orchestration, and auditability.</text>
+
+  <rect class="card" x="48" y="148" width="312" height="748" fill="url(#intent)"/>
+  <text x="204" y="190" text-anchor="middle" class="h2">1) Intent Layer</text>
+  <text x="204" y="218" text-anchor="middle" class="small">What teams apply with kubectl</text>
+
+  <rect class="pill" x="78" y="248" width="252" height="86" fill="#ffffff"/>
+  <text x="204" y="282" text-anchor="middle" class="h3">Execution</text>
+  <text x="204" y="307" text-anchor="middle" class="small">Service | Job | Function | Agent</text>
+
+  <rect class="pill" x="78" y="354" width="252" height="86" fill="#ffffff"/>
+  <text x="204" y="388" text-anchor="middle" class="h3">Flow</text>
+  <text x="204" y="413" text-anchor="middle" class="small">Durable steps, retries, approvals</text>
+
+  <rect class="pill" x="78" y="460" width="252" height="86" fill="#ffffff"/>
+  <text x="204" y="494" text-anchor="middle" class="h3">Tool</text>
+  <text x="204" y="519" text-anchor="middle" class="small">Scoped integrations + contracts</text>
+
+  <rect class="pill" x="78" y="566" width="252" height="86" fill="#ffffff"/>
+  <text x="204" y="600" text-anchor="middle" class="h3">PolicySet</text>
+  <text x="204" y="625" text-anchor="middle" class="small">Identity, egress, approvals, budgets</text>
+
+  <rect class="pill" x="78" y="672" width="252" height="86" fill="#ffffff"/>
+  <text x="204" y="706" text-anchor="middle" class="h3">NodeRuntime + RuntimeProfile</text>
+  <text x="204" y="731" text-anchor="middle" class="small">Install + verify WASM/microVM runtimes</text>
+
+  <rect class="card" x="410" y="148" width="560" height="748" fill="url(#control)"/>
+  <text x="690" y="190" text-anchor="middle" class="h2">2) Hearth Control Plane</text>
+  <text x="690" y="218" text-anchor="middle" class="small">Controllers, webhooks, and gateways reconcile intent</text>
+
+  <rect class="pill" x="448" y="252" width="484" height="104" fill="#fffdf8"/>
+  <text x="690" y="286" text-anchor="middle" class="h3">Admission and Policy Enforcement</text>
+  <text x="690" y="311" text-anchor="middle" class="small">Secure defaults: identity required, privileged denied, egress guardrails</text>
+  <text x="690" y="333" text-anchor="middle" class="small">Runtime constraints and scope checks applied before workloads run</text>
+
+  <rect class="pill" x="448" y="380" width="230" height="124" fill="#fffdf8"/>
+  <text x="563" y="414" text-anchor="middle" class="h3">Execution Controller</text>
+  <text x="563" y="439" text-anchor="middle" class="small">Compiles to Deployment/Job,</text>
+  <text x="563" y="460" text-anchor="middle" class="small">Service/HPA, RuntimeClass</text>
+
+  <rect class="pill" x="702" y="380" width="230" height="124" fill="#fffdf8"/>
+  <text x="817" y="414" text-anchor="middle" class="h3">Flow + TaskGraph</text>
+  <text x="817" y="439" text-anchor="middle" class="small">Durable runs, retries,</text>
+  <text x="817" y="460" text-anchor="middle" class="small">compensation, pause/approve</text>
+
+  <rect class="pill" x="448" y="528" width="230" height="124" fill="#fffdf8"/>
+  <text x="563" y="562" text-anchor="middle" class="h3">Tool Plane</text>
+  <text x="563" y="587" text-anchor="middle" class="small">Schema, quotas, authz,</text>
+  <text x="563" y="608" text-anchor="middle" class="small">and audit events</text>
+
+  <rect class="pill" x="702" y="528" width="230" height="124" fill="#fffdf8"/>
+  <text x="817" y="562" text-anchor="middle" class="h3">Flow Gateway API</text>
+  <text x="817" y="587" text-anchor="middle" class="small">Webhook/event triggers,</text>
+  <text x="817" y="608" text-anchor="middle" class="small">approval queue endpoints</text>
+
+  <rect class="pill" x="448" y="676" width="484" height="170" fill="#fffdf8"/>
+  <text x="690" y="710" text-anchor="middle" class="h3">Generated Kubernetes Primitives</text>
+  <text x="690" y="737" text-anchor="middle" class="small">Deployments, Jobs, CronJobs, Services, HPAs, RuntimeClasses,</text>
+  <text x="690" y="759" text-anchor="middle" class="small">NetworkPolicy/RBAC artifacts, ApprovalRequest, FlowRun, TaskGraphRun, ToolCallAudit</text>
+  <text x="690" y="791" text-anchor="middle" class="small">plus observability signals (metrics and traces)</text>
+
+  <rect class="card" x="1020" y="148" width="332" height="748" fill="url(#runtime)"/>
+  <text x="1186" y="190" text-anchor="middle" class="h2">3) Runtime/Data Plane</text>
+  <text x="1186" y="218" text-anchor="middle" class="small">Best backend chosen per workload intent</text>
+
+  <rect class="pill" x="1052" y="250" width="268" height="98" fill="#ffffff"/>
+  <text x="1186" y="287" text-anchor="middle" class="h3">Container</text>
+  <text x="1186" y="312" text-anchor="middle" class="small">General microservices path</text>
+
+  <rect class="pill" x="1052" y="370" width="268" height="98" fill="#ffffff"/>
+  <text x="1186" y="407" text-anchor="middle" class="h3">WASM</text>
+  <text x="1186" y="432" text-anchor="middle" class="small">Fast-start, dense, safer plugins</text>
+
+  <rect class="pill" x="1052" y="490" width="268" height="98" fill="#ffffff"/>
+  <text x="1186" y="527" text-anchor="middle" class="h3">microVM</text>
+  <text x="1186" y="552" text-anchor="middle" class="small">Strong isolation for untrusted runs</text>
+
+  <rect class="pill" x="1052" y="610" width="268" height="236" fill="url(#outcome)"/>
+  <text x="1186" y="646" text-anchor="middle" class="h3">Business Outcomes</text>
+  <text x="1186" y="675" text-anchor="middle" class="small">Faster delivery with fewer YAMLs</text>
+  <text x="1186" y="700" text-anchor="middle" class="small">Safer default operations</text>
+  <text x="1186" y="725" text-anchor="middle" class="small">Durable agent + workflow automation</text>
+  <text x="1186" y="750" text-anchor="middle" class="small">Complete audit and approval trail</text>
+  <text x="1186" y="775" text-anchor="middle" class="small">Portable Kubernetes-native platform</text>
+
+  <path class="line" d="M360 494 L430 494"/>
+  <path class="line" d="M970 494 L1040 494"/>
+
+  <text x="700" y="935" text-anchor="middle" class="small">Flow: Intent CRDs -&gt; Hearth Reconciliation -&gt; Secure Runtime Execution -&gt; Observable Outcomes</text>
+</svg>

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hearth-flow-gateway
+  namespace: hearth-system
+spec:
+  selector:
+    app.kubernetes.io/name: hearth-flow-gateway
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8091

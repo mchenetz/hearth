@@ -1,0 +1,13 @@
+apiVersion: hearth.io/v1alpha1
+kind: TaskGraph
+metadata:
+  name: webhook-graph
+  namespace: default
+spec:
+  backend: local
+  trigger:
+    type: webhook
+  steps:
+  - name: call-tool
+    type: Tool
+    ref: example-tool

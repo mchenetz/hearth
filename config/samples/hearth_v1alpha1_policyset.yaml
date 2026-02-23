@@ -1,0 +1,12 @@
+apiVersion: hearth.io/v1alpha1
+kind: PolicySet
+metadata:
+  name: default-policy
+  namespace: default
+spec:
+  requireIdentity: true
+  defaultDenyEgress: true
+  allowedEgressCIDRs:
+  - 10.0.0.0/8
+  denyPrivileged: true
+  forceSandbox: container

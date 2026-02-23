@@ -1,0 +1,15 @@
+apiVersion: hearth.io/v1alpha1
+kind: AgentSession
+metadata:
+  name: sample-agent-session
+  namespace: default
+spec:
+  agentExecutionRef: support-agent
+  policyRef: default-policy
+  tools:
+  - example-tool
+  prompt: "Help triage support issues"
+  maxTurns: 20
+  maxTokens: 10000
+  maxCostCents: 500
+  approveAll: false

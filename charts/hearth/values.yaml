@@ -1,0 +1,13 @@
+namespace: hearth-system
+manager:
+  image: ghcr.io/mchenetz/hearth-controller:latest
+  pullPolicy: IfNotPresent
+gateway:
+  image: ghcr.io/mchenetz/hearth-tool-gateway:latest
+  pullPolicy: IfNotPresent
+flowGateway:
+  image: ghcr.io/mchenetz/hearth-flow-gateway:latest
+  pullPolicy: IfNotPresent
+webhook:
+  certManager:
+    enabled: true

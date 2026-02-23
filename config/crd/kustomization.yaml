@@ -1,0 +1,15 @@
+resources:
+- bases/hearth.io_agentsessions.yaml
+- bases/hearth.io_approvalrequests.yaml
+- bases/hearth.io_eventrecords.yaml
+- bases/hearth.io_executions.yaml
+- bases/hearth.io_flowruns.yaml
+- bases/hearth.io_flows.yaml
+- bases/hearth.io_gateways.yaml
+- bases/hearth.io_noderuntimes.yaml
+- bases/hearth.io_policysets.yaml
+- bases/hearth.io_runtimeprofiles.yaml
+- bases/hearth.io_taskgraphs.yaml
+- bases/hearth.io_taskgraphruns.yaml
+- bases/hearth.io_toolcallaudits.yaml
+- bases/hearth.io_tools.yaml

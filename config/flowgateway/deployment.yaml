@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hearth-flow-gateway
+  namespace: hearth-system
+  labels:
+    app.kubernetes.io/name: hearth-flow-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hearth-flow-gateway
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: hearth-flow-gateway
+    spec:
+      serviceAccountName: hearth-controller-manager
+      containers:
+      - name: flow-gateway
+        image: ghcr.io/mchenetz/hearth-flow-gateway:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8091
+          name: http
+        env:
+        - name: FLOW_GATEWAY_BIND
+          value: ":8091"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8091
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8091

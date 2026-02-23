@@ -1,0 +1,19 @@
+apiVersion: hearth.io/v1alpha1
+kind: NodeRuntime
+metadata:
+  name: microvm-kata
+spec:
+  runtime: microvm
+  provider: kata
+  runtimeClassName: microvm
+  handler: kata
+  install:
+    enabled: true
+    namespace: hearth-system
+    image: busybox:1.36
+  target:
+    nodeSelector: {}
+  rollout:
+    maxUnavailable: "1"
+  verify:
+    enabled: false

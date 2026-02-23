@@ -1,0 +1,164 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hearth-webhook-service
+  namespace: {{ .Values.namespace }}
+spec:
+  selector:
+    app.kubernetes.io/name: hearth-controller-manager
+  ports:
+  - port: 443
+    targetPort: 9443
+    name: https
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: hearth-mutating-webhook-configuration
+  annotations:
+    cert-manager.io/inject-ca-from: {{ .Values.namespace }}/hearth-serving-cert
+webhooks:
+- name: mexecutions.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /mutate-hearth-io-v1alpha1-execution
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["executions"]
+- name: mtools.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /mutate-hearth-io-v1alpha1-tool
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["tools"]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: hearth-validating-webhook-configuration
+  annotations:
+    cert-manager.io/inject-ca-from: {{ .Values.namespace }}/hearth-serving-cert
+webhooks:
+- name: vexecutions.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /validate-hearth-io-v1alpha1-execution
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["executions"]
+- name: vtools.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /validate-hearth-io-v1alpha1-tool
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["tools"]
+- name: vtaskgraphs.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /validate-hearth-io-v1alpha1-taskgraph
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["taskgraphs"]
+- name: vgateways.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /validate-hearth-io-v1alpha1-gateway
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["gateways"]
+- name: vflows.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /validate-hearth-io-v1alpha1-flow
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["flows"]
+- name: vagentsessions.hearth.io
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: {{ .Values.namespace }}
+      path: /validate-hearth-io-v1alpha1-agentsession
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["agentsessions"]
+{{- if .Values.webhook.certManager.enabled }}
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: hearth-selfsigned-issuer
+  namespace: {{ .Values.namespace }}
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hearth-serving-cert
+  namespace: {{ .Values.namespace }}
+spec:
+  dnsNames:
+  - hearth-webhook-service.{{ .Values.namespace }}.svc
+  - hearth-webhook-service.{{ .Values.namespace }}.svc.cluster.local
+  issuerRef:
+    kind: Issuer
+    name: hearth-selfsigned-issuer
+  secretName: hearth-webhook-server-cert
+{{- end }}

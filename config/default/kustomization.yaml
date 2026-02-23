@@ -1,0 +1,10 @@
+namespace: hearth-system
+resources:
+- namespace.yaml
+- ../crd
+- ../rbac
+- ../certmanager
+- ../manager
+- ../gateway
+- ../flowgateway
+- ../webhook

@@ -1,0 +1,14 @@
+apiVersion: hearth.io/v1alpha1
+kind: Gateway
+metadata:
+  name: hello-gateway
+  namespace: default
+spec:
+  exposure: public
+  targetRef:
+    kind: Service
+    name: hello-service
+    port: 80
+  routes:
+  - host: hello.example.com
+    path: /

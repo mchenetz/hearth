@@ -1,0 +1,18 @@
+apiVersion: hearth.io/v1alpha1
+kind: Execution
+metadata:
+  name: hello-service
+  namespace: default
+spec:
+  kind: Service
+  runtime: auto
+  source:
+    image: nginx:1.27
+  identity:
+    serviceAccountName: default
+  policyRef: default-policy
+  scaling:
+    replicas: 1
+    minReplicas: 1
+    maxReplicas: 3
+  exposure: internal

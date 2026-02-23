@@ -1,0 +1,89 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hearth-manager-role-extra
+rules:
+- apiGroups:
+  - hearth.io
+  resources:
+  - agentsessions
+  - flows
+  - flowruns
+  - approvalrequests
+  - eventrecords
+  - gateways
+  - taskgraphs
+  - taskgraphruns
+  - toolcallaudits
+  - tools
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - hearth.io
+  resources:
+  - agentsessions/status
+  - flows/status
+  - flowruns/status
+  - approvalrequests/status
+  - eventrecords/status
+  - gateways/status
+  - taskgraphs/status
+  - taskgraphruns/status
+  - tools/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - argoproj.io
+  resources:
+  - workflows
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - events
+  verbs:
+  - create
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch

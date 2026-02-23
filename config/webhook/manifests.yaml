@@ -1,0 +1,135 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: hearth-mutating-webhook-configuration
+  annotations:
+    cert-manager.io/inject-ca-from: hearth-system/hearth-serving-cert
+webhooks:
+- name: mexecutions.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /mutate-hearth-io-v1alpha1-execution
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["executions"]
+- name: mtools.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /mutate-hearth-io-v1alpha1-tool
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["tools"]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: hearth-validating-webhook-configuration
+  annotations:
+    cert-manager.io/inject-ca-from: hearth-system/hearth-serving-cert
+webhooks:
+- name: vexecutions.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /validate-hearth-io-v1alpha1-execution
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["executions"]
+- name: vtools.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /validate-hearth-io-v1alpha1-tool
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["tools"]
+- name: vtaskgraphs.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /validate-hearth-io-v1alpha1-taskgraph
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["taskgraphs"]
+- name: vgateways.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /validate-hearth-io-v1alpha1-gateway
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["gateways"]
+- name: vflows.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /validate-hearth-io-v1alpha1-flow
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["flows"]
+- name: vagentsessions.hearth.io
+  admissionReviewVersions:
+  - v1
+  sideEffects: None
+  failurePolicy: Fail
+  clientConfig:
+    service:
+      name: hearth-webhook-service
+      namespace: hearth-system
+      path: /validate-hearth-io-v1alpha1-agentsession
+  rules:
+  - apiGroups: ["hearth.io"]
+    apiVersions: ["v1alpha1"]
+    operations: ["CREATE", "UPDATE"]
+    resources: ["agentsessions"]

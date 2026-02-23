@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hearth-controller-manager
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hearth-controller-manager
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: hearth-controller-manager
+    spec:
+      serviceAccountName: hearth-controller-manager
+      containers:
+      - name: manager
+        image: {{ .Values.manager.image }}
+        imagePullPolicy: {{ .Values.manager.pullPolicy }}
+        args: ["--leader-elect", "--metrics-bind-address=:8080", "--health-probe-bind-address=:8081", "--webhook-port=9443"]
+        env:
+        - name: TOOL_GATEWAY_URL
+          value: http://hearth-tool-gateway.{{ .Values.namespace }}.svc.cluster.local
+        ports:
+        - name: metrics
+          containerPort: 8080
+        - name: health
+          containerPort: 8081
+        - name: webhook
+          containerPort: 9443
+        volumeMounts:
+        - name: cert
+          mountPath: /tmp/k8s-webhook-server/serving-certs
+          readOnly: true
+      volumes:
+      - name: cert
+        secret:
+          secretName: hearth-webhook-server-cert

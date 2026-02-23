@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hearth-tool-gateway
+  namespace: hearth-system
+  labels:
+    app.kubernetes.io/name: hearth-tool-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hearth-tool-gateway
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: hearth-tool-gateway
+    spec:
+      serviceAccountName: hearth-controller-manager
+      containers:
+      - name: tool-gateway
+        image: ghcr.io/mchenetz/hearth-tool-gateway:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8090
+          name: http
+        env:
+        - name: TOOL_GATEWAY_BIND
+          value: ":8090"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8090
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8090

@@ -1,0 +1,11 @@
+apiVersion: hearth.io/v1alpha1
+kind: RuntimeProfile
+metadata:
+  name: wasm
+spec:
+  runtime: wasm
+  runtimeClassName: wasm
+  handler: wasm
+  autoCreateRuntimeClass: true
+  probe:
+    enabled: false

@@ -1,0 +1,20 @@
+apiVersion: hearth.io/v1alpha1
+kind: Tool
+metadata:
+  name: example-tool
+  namespace: default
+spec:
+  endpoint: https://httpbin.org/post
+  risk: low
+  quotaPerMinute: 120
+  scopes:
+  - read:examples
+  schema:
+    input:
+      type: object
+      required: [step]
+      properties:
+        step:
+          type: string
+    output:
+      type: object

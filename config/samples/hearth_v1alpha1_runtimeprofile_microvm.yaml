@@ -1,0 +1,11 @@
+apiVersion: hearth.io/v1alpha1
+kind: RuntimeProfile
+metadata:
+  name: microvm
+spec:
+  runtime: microvm
+  runtimeClassName: microvm
+  handler: microvm
+  autoCreateRuntimeClass: true
+  probe:
+    enabled: false

@@ -1,0 +1,14 @@
+apiVersion: hearth.io/v1alpha1
+kind: TaskGraph
+metadata:
+  name: event-graph
+  namespace: default
+spec:
+  backend: local
+  trigger:
+    type: event
+    event: order.created
+  steps:
+  - name: deploy-ready
+    type: Execution
+    ref: hello-service

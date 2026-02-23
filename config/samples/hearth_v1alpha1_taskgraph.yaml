@@ -1,0 +1,15 @@
+apiVersion: hearth.io/v1alpha1
+kind: TaskGraph
+metadata:
+  name: sample-graph
+  namespace: default
+spec:
+  autoRun: true
+  steps:
+  - name: deploy-ready
+    type: Execution
+    ref: hello-service
+  - name: ping-tool
+    type: Tool
+    ref: example-tool
+    dependsOn: [deploy-ready]
